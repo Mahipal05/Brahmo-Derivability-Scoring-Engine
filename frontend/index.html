@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BRAHMO Derivability Scorer</title>
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">Token Savings Engine</p>
+          <h1>BRAHMO Derivability Scorer</h1>
+          <p class="subtitle">Precomputed, explainable scoring without query-time LLM calls.</p>
+        </div>
+        <div class="top-actions">
+          <button id="rescoreBtn" class="primary-button" type="button">Rescore All</button>
+          <button id="resetBtn" class="secondary-button" type="button">Reset Demo</button>
+        </div>
+      </header>
+
+      <section class="control-band">
+        <div>
+          <label for="threshold" class="label">Derivability threshold</label>
+          <div class="threshold-row">
+            <input id="threshold" type="range" min="0.40" max="0.90" value="0.70" step="0.05" />
+            <output id="thresholdValue">0.70</output>
+          </div>
+          <div class="threshold-presets" aria-label="Threshold presets">
+            <button class="threshold-preset" data-threshold="0.50" type="button">Aggressive 0.50</button>
+            <button class="threshold-preset active" data-threshold="0.70" type="button">Default 0.70</button>
+            <button class="threshold-preset" data-threshold="0.90" type="button">Safer 0.90</button>
+          </div>
+        </div>
+        <div class="threshold-copy">
+          Higher thresholds are safer. Lower thresholds save more tokens but increase false-positive risk.
+        </div>
+      </section>
+
+      <section id="metrics" class="metric-grid" aria-label="Token savings summary"></section>
+
+      <section class="workspace-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Validation</p>
+              <h2>Accuracy Matrix</h2>
+            </div>
+            <span id="riskBadge" class="status-pill">Balanced</span>
+          </div>
+          <div id="validationMatrix" class="matrix"></div>
+          <div id="falsePositiveList" class="callout"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <div>
+              <p class="eyebrow">Live Test</p>
+              <h2>Surprise Node</h2>
+            </div>
+          </div>
+          <textarea id="surpriseText" rows="5">Patient Ramaiah's son keeps requesting Ibuprofen for knee pain. We refused 8 times due to cardiac stent history. Family needs continued education.</textarea>
+          <div class="example-buttons" aria-label="Surprise node examples">
+            <button id="patientExampleBtn" class="secondary-button" type="button">Patient Example</button>
+            <button id="typeCapExampleBtn" class="secondary-button" type="button">Type Cap Example</button>
+          </div>
+          <div class="surprise-actions">
+            <select id="surpriseType" aria-label="Node type">
+              <option value="FACT">FACT</option>
+              <option value="CONSTRAINT">CONSTRAINT</option>
+              <option value="DECISION">DECISION</option>
+              <option value="ANTI_PATTERN">ANTI_PATTERN</option>
+            </select>
+            <button id="scoreSurpriseBtn" class="primary-button" type="button">Score Node</button>
+          </div>
+          <div id="surpriseResult" class="surprise-result"></div>
+          <p class="hint-text">
+            Type caps only lower high scores for safety. Patient-specific content remains non-derivable for every type.
+          </p>
+        </article>
+      </section>
+
+      <section class="panel table-panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Scoring Detail</p>
+            <h2>All 30 Knowledge Nodes</h2>
+          </div>
+          <div class="filter-tabs" role="tablist" aria-label="Node filters">
+            <button class="tab active" data-filter="ALL" type="button">All</button>
+            <button class="tab" data-filter="DERIVABLE" type="button">Derivable</button>
+            <button class="tab" data-filter="PARTIALLY_DERIVABLE" type="button">Partial</button>
+            <button class="tab" data-filter="NON_DERIVABLE" type="button">Non-derivable</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Node</th>
+                <th>Type</th>
+                <th>Score</th>
+                <th>Class</th>
+                <th>Action</th>
+                <th>Expected</th>
+                <th>Reason</th>
+              </tr>
+            </thead>
+            <tbody id="nodeRows"></tbody>
+          </table>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
